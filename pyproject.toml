@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perioresponse"
+version = "1.0.0"
+description = "Evaluation ladder for periodontal treatment-response prediction models (apparent, out-of-bag, cross-validated, leave-one-centre-out), with calibration and decision curves."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Hossein Boustani Hezarani"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "pandas>=1.5", "scipy>=1.9", "scikit-learn>=1.2"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+data = ["pyreadr>=0.4"]
+figures = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+perioresponse = "perioresponse.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/perioresponse"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*" = ["E501"]

@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it. Please also cite the study whose design it follows and the OPT trial data."
+title: "perioresponse: an evaluation ladder for periodontal treatment-response prediction models"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/Decadentry/perioresponse"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - periodontology
+  - periodontitis
+  - treatment response
+  - clinical prediction model
+  - internal validation
+  - external validation
+  - calibration
+  - decision curve analysis
+references:
+  - type: article
+    title: "Machine learning-assisted prediction of clinical responses to periodontal treatment"
+    authors:
+      - family-names: "Feher"
+        given-names: "Balazs"
+      - family-names: "de Souza Oliveira"
+        given-names: "Eduardo H."
+      - family-names: "Mendes Duarte"
+        given-names: "Poliana"
+      - family-names: "Werdich"
+        given-names: "Andreas A."
+      - family-names: "Giannobile"
+        given-names: "William V."
+      - family-names: "Feres"
+        given-names: "Magda"
+    journal: "Journal of Periodontology"
+    volume: 96
+    issue: 11
+    start: 1199
+    end: 1212
+    year: 2025
+    doi: "10.1002/JPER.24-0737"
+  - type: data
+    title: "Data from the Obstetrics and Periodontal Therapy (OPT) Study, a Randomized Trial of Periodontal Therapy to Prevent Pre-term Birth"
+    authors:
+      - family-names: "Hodges"
+        given-names: "James S."
+      - family-names: "Michalowicz"
+        given-names: "Bryan S."
+    publisher:
+      name: "Data Repository for the University of Minnesota"
+    year: 2013
+    doi: "10.13020/D6KW2D"
+  - type: article
+    title: "Treatment of periodontal disease and the risk of preterm birth"
+    authors:
+      - family-names: "Michalowicz"
+        given-names: "Bryan S."
+      - name: "et al."
+    journal: "New England Journal of Medicine"
+    volume: 355
+    issue: 18
+    start: 1885
+    end: 1894
+    year: 2006
+    doi: "10.1056/NEJMoa062249"

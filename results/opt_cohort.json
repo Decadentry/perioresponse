@@ -1,0 +1,80 @@
+{
+  "flow_main": {
+    "enrolled": 823,
+    "with_outcome": 659,
+    "complete_features": 320,
+    "analysed": 320,
+    "events": 181
+  },
+  "flow_unambiguous": {
+    "enrolled": 823,
+    "with_outcome": 659,
+    "complete_features": 320,
+    "unambiguous_site_counts": 221,
+    "analysed": 221,
+    "events": 126
+  },
+  "flow_not_at_endpoint_at_baseline": {
+    "enrolled": 823,
+    "with_outcome": 659,
+    "complete_features": 320,
+    "not_at_endpoint_at_baseline": 190,
+    "analysed": 190,
+    "events": 62
+  },
+  "site_count_recovery": {
+    "baseline_recovered": 823,
+    "baseline_unambiguous": 671,
+    "visit5_recovered": 659,
+    "visit5_unambiguous": 542,
+    "enrolled": 823,
+    "visit5_pd5_reported": 659,
+    "baseline_sites_median": 164.0,
+    "baseline_minus_visit5_sites_median_abs": 0.0
+  },
+  "by_centre": {
+    "KY": {
+      "n": 79,
+      "events": 58
+    },
+    "MN": {
+      "n": 93,
+      "events": 18
+    },
+    "MS": {
+      "n": 86,
+      "events": 60
+    },
+    "NY": {
+      "n": 62,
+      "events": 45
+    }
+  },
+  "endpoint_rate_by_arm": {
+    "treated": 0.7046979865771812,
+    "control": 0.4444444444444444,
+    "n_treated": 149,
+    "n_control": 171
+  },
+  "baseline_at_endpoint_rate": 0.40625,
+  "events_per_variable_smaller_class": 9.266666666666667,
+  "complete_case_endpoint_rate_by_centre": {
+    "KY": {
+      "all_with_outcome": 0.7111111111111111,
+      "complete_case": 0.7341772151898734
+    },
+    "MN": {
+      "all_with_outcome": 0.2626728110599078,
+      "complete_case": 0.1935483870967742
+    },
+    "MS": {
+      "all_with_outcome": 0.704225352112676,
+      "complete_case": 0.6976744186046512
+    },
+    "NY": {
+      "all_with_outcome": 0.5666666666666667,
+      "complete_case": 0.7258064516129032
+    }
+  },
+  "endpoint_rate_all_with_outcome": 0.5356600910470409
+}

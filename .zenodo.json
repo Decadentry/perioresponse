@@ -1,0 +1,15 @@
+{
+  "title": "perioresponse: an evaluation ladder for periodontal treatment-response prediction models",
+  "description": "Open, tested Python package and CLI that runs a periodontal treatment-response classifier through an evaluation ladder: apparent (training-data) performance, out-of-bag, repeated stratified cross-validation, Harrell bootstrap optimism correction and leave-one-centre-out external validation, with calibration intercept/slope, bootstrap CIs, decision-curve net benefit, three kinds of feature importance (impurity, held-out group permutation, drop-group refit) and AUROC CI planning for external validation. Follows the study design of Feher et al. (J Periodontol 2025, Random Forest on demographic, clinical, microbiological and treatment features; endpoint at most 4 sites with PPD >= 5 mm). Includes a reproducible demonstration on the public-use data of the Obstetrics and Periodontal Therapy (OPT) trial (4 US centres; download script, data not redistributed). Independent implementation on different data, not a re-analysis of the paper. Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["periodontology", "periodontitis", "treatment response", "clinical prediction model", "random forest", "internal validation", "external validation", "calibration", "decision curve analysis", "TRIPOD+AI"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1002/JPER.24-0737", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.13020/D6KW2D", "relation": "references", "scheme": "doi", "resource_type": "dataset"},
+    {"identifier": "10.1056/NEJMoa062249", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}
