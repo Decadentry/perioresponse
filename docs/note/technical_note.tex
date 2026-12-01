@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor,amsmath}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\newcommand{\swdoi}{pending (assigned by Zenodo at release)}
+\title{\textbf{perioresponse}: an evaluation ladder for periodontal\\
+treatment-response prediction models, demonstrated on the OPT trial\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{1 December 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+\noindent Feher et al.\ trained a Random Forest on baseline demographic, clinical, microbiological and
+treatment-related features to predict whether patients with periodontitis reach the endpoint ``at most 4 sites
+with probing depth $\geq$5~mm'' one year after treatment~\cite{feher2025response,feres2020endpoint}; their data and
+code are not public. We release \texttt{perioresponse}, an independent, unit-tested Python package that runs such a
+model through an evaluation ladder (apparent, out-of-bag, repeated cross-validation, bootstrap optimism correction,
+leave-one-centre-out), with calibration, decision curves, three importance measures, paired model comparison and
+sample-size planning. On the public data of the Obstetrics and Periodontal Therapy (OPT) trial (320 complete cases,
+4 US centres, outcome about 3--4 months after baseline)~\cite{michalowicz2006opt,hodges2013optdata}, the
+paper-configured Random Forest had AUROC 0.959 on its training data, 0.882 out-of-bag, 0.882 by cross-validation
+and 0.817 as the mean over held-out centres. A logistic model on one feature (baseline sites with probing depth
+$\geq$5~mm) matched it (cross-validated difference $+0.009$, 95\% CI $-0.013$ to $0.028$). Among patients not at
+the endpoint at baseline the forest gained in pooled analyses ($+0.066$, 0.010 to 0.122) but not consistently
+across centres. Research and education use only; not a medical device.
+\end{abstract}
+
+\section{Background}
+Periodontal treatment works for most patients, but many do not reach a treat-to-target endpoint, and predicting who
+will not could guide adjunctive therapy~\cite{feher2025response}. Feher et al.\ engineered 18 patient-level
+features (2 demographic, 6 clinical, 7 microbial-complex loads, 3 antibiotic variables) from six South American
+randomised trials (414 patients) and trained a Random Forest~\cite{breiman2001} (200 trees, depth 5, 10 features
+per split, 20 leaves, $\geq$8 samples per leaf, $\geq$10 per split). Their internal results (AUROC 0.93, F1 0.82,
+calibration slope 1.45) are shown on ``the South American dataset ($n=414$) used for training'', alongside an
+out-of-bag score of 0.71 (metric not stated; scikit-learn's default out-of-bag score is accuracy); on 78 external patients from North America and Europe AUROC was 0.76. They benchmarked
+XGBoost, SVM and KNN, reported decision curves and grouped impurity importances (clinical 0.42, treatment 0.33,
+microbiological 0.21, demographic 0.04), and noted the small sample and non-independence across centres as
+limitations~\cite{feher2025response}.
+Clinical prediction-model methodology distinguishes apparent performance from internally validated
+(cross-validation, bootstrap~\cite{harrell1996,steyerberg2001}) and externally validated performance, and stresses
+calibration~\cite{vancalster2019}, clinical usefulness~\cite{vickers2006} and adequate external sample
+sizes~\cite{riley2021}, as summarised by TRIPOD+AI~\cite{collins2024tripodai}. \texttt{perioresponse} packages these
+steps for treatment-response models so that each rung can be reported side by side.
+
+\section{Methods}
+\textbf{Software.} Python package (scikit-learn, NumPy, pandas, SciPy) with a CLI
+(\texttt{demo}, \texttt{opt}, \texttt{evaluate} for any patient-level CSV, \texttt{plan}); 43 unit tests on
+Python 3.10--3.12. Models: the paper's Random Forest hyperparameters (\texttt{rf\_paper}); logistic regression,
+histogram gradient boosting (in place of XGBoost), Platt-scaled SVM and KNN with fixed settings.
+\textbf{Ladder.} (i) Apparent: fit and score on all data. (ii) Out-of-bag: each patient scored by trees not trained
+on them. (iii) Stratified 5-fold cross-validation repeated 10 times; metrics on pooled out-of-fold predictions per
+repeat, averaged. (iv) Harrell's bootstrap optimism correction, 100 replicates~\cite{harrell1996,steyerberg2001}.
+(v) Leave-one-centre-out: train on three centres, test on the fourth; reported per centre with bootstrap 95\% CIs,
+as the mean of per-centre AUROCs and pooled. \textbf{Metrics.} AUROC, AUPRC, F1 and accuracy at 0.5, Brier score,
+calibration intercept (logit offset) and slope (logistic recalibration)~\cite{vancalster2019}, decision-curve net
+benefit~\cite{vickers2006}. \textbf{Importance.} Impurity (as in the paper); drop in out-of-fold AUROC when a
+feature group is permuted jointly in the test fold; drop when the model is refitted without the group
+(5$\times$5-fold). \textbf{Paired comparison.} AUROC difference between two models on the same patients with a
+paired percentile bootstrap (2,000 replicates); for cross-validation the paired inputs are each patient's out-of-fold probabilities averaged over the 10 repeats, so the difference can deviate slightly from the difference of the per-repeat means in Table~\ref{tab:ladder}. \textbf{Planning.} Expected 95\% CI half-width of an external AUROC
+from the Hanley--McNeil variance~\cite{hanley1982}; this covers discrimination only, whereas full sample-size criteria for external validation also target the precision of calibration and net benefit~\cite{riley2021}.
+
+\textbf{OPT data.} The OPT trial randomised pregnant women with periodontitis at four US centres (KY, MN, MS, NY) to
+scaling and root planing before 21 weeks' gestation or after delivery~\cite{michalowicz2006opt}; public-use
+person-level data~\cite{hodges2013optdata} are downloaded by script and not redistributed. Fifteen features mirror the
+paper's families (so 10 of 15 features are tried per split): age, Black, Hispanic; sites with probing depth (PD) $<$5 and $\geq$5~mm, sites with clinical
+attachment level (CAL) $<$3 and $\geq$3~mm (the file has no CAL $\geq$5 summary), \% bleeding on probing, plaque
+index; $\log_{10}$ of the summed qPCR counts of the red complex (\textit{P.~gingivalis}, \textit{T.~denticola},
+\textit{T.~forsythia}), an orange-complex sum (\textit{P.~intermedia}, \textit{C.~rectus}, \textit{F.~nucleatum})
+and \textit{A.~actinomycetemcomitans}~\cite{novak2008opt}; treatment arm, treatment hours and local anaesthesia (the
+last two recorded during therapy, zero for controls, hence not baseline predictors; they are kept in the main model to mirror the paper's treatment-related family, and a sensitivity analysis drops them). The endpoint is $\leq$4 sites with PD $\geq$5~mm at visit 5
+(29--32 weeks' gestation). The file gives percentages of examined sites, not counts, so the number of examined sites
+is recovered as the common integer denominator of \%PD$\geq$4, \%PD$\geq$5 and \%BOP (multiples of 6 preferred, as six sites are probed per tooth;
+the two PD percentages alone if \%BOP fits no common denominator); it was recovered for all 823 baseline and 659 visit-5 charts and unique for 671
+and 542. Complete-case analysis follows the paper; sensitivity analyses use unambiguous charts only, the randomised
+arm as the only treatment feature, patients not at the endpoint at baseline, and models without microbiology on all
+patients with an outcome.
+
+\section{Results}
+Of 823 women, 659 had a visit-5 chart and 320 had complete features (181 reached the endpoint, 57\%; 139 in the
+smaller class, 9.3 per feature); 130 (41\%) already met the endpoint at baseline. The endpoint was reached by 70\%
+of treated ($n=149$) and 44\% of control ($n=171$) participants. Restricting to complete cases shifted endpoint
+rates within centres (all with an outcome vs complete cases: NY 57\% vs 73\%; MN 26\% vs 19\%). AUPRC, F1, accuracy, Brier score and calibration intercepts for every rung and model are in \texttt{results/opt\_ladder.json}; e.g.\ Random Forest cross-validated Brier score 0.134.
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{AUROC by evaluation rung (OPT, $n=320$). LOCO: leave-one-centre-out.}\label{tab:ladder}
+\begin{tabular}{lcccccc}\toprule
+Model & Apparent & OOB & CV (10$\times$5) & Bootstrap-corr. & LOCO pooled & LOCO per-centre mean\\\midrule
+Random Forest (paper config.) & 0.959 & 0.882 & 0.882 & 0.918 & 0.859 & 0.817\\
+Gradient boosting & 0.997 & -- & 0.871 & 0.958 & 0.829 & 0.786\\
+Logistic regression & 0.903 & -- & 0.872 & 0.879 & 0.823 & 0.766\\
+SVM & 0.948 & -- & 0.864 & 0.903 & 0.812 & 0.791\\
+KNN & 0.871 & -- & 0.837 & 0.836 & 0.797 & 0.782\\
+One feature (logistic) & 0.882 & -- & 0.875 & 0.883 & 0.858 & 0.826\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Ladder} (Table~\ref{tab:ladder}, Fig.~\ref{fig:ladder}). For the Random Forest, accuracy fell from 0.881
+(apparent) to 0.822 (out-of-bag) and the calibration slope from 1.76 on the training data to 1.01 out-of-fold
+(mean of 10 repeats; range 0.98--1.04) and 1.03 pooled leave-one-centre-out (95\% CI 0.82--1.31). Bootstrap
+correction left the tree ensembles above their cross-validated AUROC (0.918 vs 0.882; 0.958 vs 0.871). Held-out
+centres: KY 0.781 (0.635--0.899), MN 0.707 (0.563--0.848), MS 0.874 (0.778--0.943), NY 0.908 (0.825--0.969);
+per-centre calibration slopes 0.59--1.99.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{../figures/ladder_auroc.png}
+\caption{AUROC at each rung for each model on OPT (CV: mean of 10 repeats; leave-one-centre-out pooled and as the mean of per-centre AUROCs).}\label{fig:ladder}
+\end{figure}
+
+\textbf{Random Forest vs one feature} (Table~\ref{tab:paired}). In the main cohort no estimate showed a difference; the intervals exclude gains above about 0.03. In patients not at the endpoint at baseline, pooled analyses favoured the forest, but the mean of
+per-centre differences was slightly negative and the sign varied by centre (e.g.\ without microbiology, $n=422$: MN
+$+0.109$, 0.045 to 0.173; MS $-0.246$, $-0.425$ to $-0.071$).
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{AUROC difference, Random Forest minus one-feature logistic (paired bootstrap 95\% CI).}\label{tab:paired}
+\begin{tabular}{lcccc}\toprule
+Cohort & $n$ (events) & CV & LOCO pooled & LOCO per-centre mean\\\midrule
+Main (complete cases) & 320 (181) & $+0.009$ ($-0.013$, 0.028) & $+0.000$ ($-0.025$, 0.027) & $-0.008$\\
+Unambiguous site counts & 221 (126) & $-0.002$ ($-0.026$, 0.022) & $-0.008$ ($-0.044$, 0.026) & $-0.045$\\
+Arm as only treatment feature & 320 (181) & $+0.004$ ($-0.015$, 0.021) & $+0.003$ ($-0.020$, 0.029) & $-0.011$\\
+Not at endpoint at baseline & 190 (62) & $+0.066$ (0.010, 0.122) & $+0.057$ (0.002, 0.109) & $-0.010$\\
+No microbiology, all & 659 (353) & $+0.037$ (0.019, 0.056) & $+0.028$ (0.007, 0.048) & $+0.011$\\
+No microbiology, not at endpoint & 422 (141) & $+0.086$ (0.040, 0.132) & $+0.101$ (0.051, 0.148) & $-0.017$\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Importance, calibration, usefulness, planning.} Impurity importance: clinical 0.766, microbiological 0.117,
+treatment 0.101, demographic 0.016 (baseline sites with PD $\geq$5~mm alone 0.561). Held-out AUROC drop (full model
+0.882) when permuting / refitting without each group: clinical 0.298 / 0.128, treatment 0.029 / 0.022,
+microbiological 0.006 / $-0.001$, demographic $-0.001$ / $-0.002$ (Fig.~\ref{fig:imp}). At a 0.5 threshold,
+out-of-fold net benefit was 0.381 vs 0.131 for assuming every patient reaches the endpoint
+(Fig.~\ref{fig:cal}). For AUROC 0.76 and 41\% prevalence (the external set of Feher et al.: 32 of 78), the expected
+95\% CI half-width is $\pm$0.112 with 78 patients, $\pm$0.070 with 200 and $\pm$0.044 with 500; about 389 patients
+give $\pm$0.05.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{../figures/importance.png}
+\caption{Group importance: impurity (sums to 1), held-out permutation and drop-group refit (AUROC drop).}\label{fig:imp}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{../figures/calibration_dca.png}
+\caption{Calibration by deciles of predicted risk and decision curves (positive = endpoint reached).}\label{fig:cal}
+\end{figure}
+
+\section{Discussion and limitations}
+On OPT, training-data metrics overstated discrimination and distorted calibration, while out-of-bag estimates
+agreed with cross-validation, so for a Random Forest the out-of-bag metrics are a reasonable internal estimate to report instead of training-data metrics.
+Harrell's bootstrap correction stayed optimistic for the tree ensembles here; a plausible explanation is that bootstrap samples repeat patients that flexible models fit closely, and in this data set cross-validation gave the more conservative estimate. Much of the apparent skill came from
+persistence: 41\% of patients were at the endpoint before treatment and one baseline count matched every
+multivariable model. In the treatment-response subgroup the forest's gain was visible in pooled analyses but not
+consistently in held-out centres, and the pooled leave-one-centre-out AUROC partly rewards separating centres with
+different event rates (MN 19\% vs 70--74\% elsewhere), so per-centre results are the stricter test. Impurity
+importance credited microbiology (0.117) where held-out measures found almost no contribution, in line with known
+impurity bias~\cite{strobl2007}. These findings concern OPT only: pregnant women, mechanical therapy without
+antibiotics, a 3--4-month outcome, 7 qPCR species and four US centres of one trial. They are not a re-analysis of
+the source study, whose cohort, therapies and 1-year endpoint differ. Further limitations: complete-case analysis
+(320 of 659), site counts recovered from rounded percentages, no hyperparameter tuning, bootstrap CIs that do not
+include refitting variability, and no subgroup analysis by race.
+
+\section{Availability}
+Code (MIT): \url{https://github.com/Decadentry/perioresponse}; software DOI \swdoi. Every number above is in
+\texttt{results/*.json}; \texttt{experiments/run\_opt.py} regenerates them on a CPU. OPT acknowledgement: we thank the
+OPT Study Group for collecting these data and making them publicly available (NIDCR grant U01 DE014338). The source
+study's authors were not involved and have not endorsed this tool. Research and education use only; not a medical
+device. Reporting items are mapped to TRIPOD+AI~\cite{collins2024tripodai} in \texttt{docs/TRIPOD\_AI.md}.
+
+\bibliographystyle{unsrt}
+{\small\bibliography{refs}}
+\end{document}

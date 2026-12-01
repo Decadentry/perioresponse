@@ -226,20 +226,21 @@ def make_figures(ladders, imp, cal) -> None:
     rungs = [
         ("Apparent", lambda r: r["apparent"]["auroc"]),
         ("Out-of-bag", lambda r: r.get("oob", {}).get("auroc", np.nan)),
-        ("5-fold CV", lambda r: r["cv"]["auroc"]["mean"]),
+        ("5-fold CV (10 repeats)", lambda r: r["cv"]["auroc"]["mean"]),
         ("Bootstrap-corrected", lambda r: r["bootstrap_optimism"]["corrected"]["auroc"]),
-        ("Leave-one-centre-out", lambda r: r["leave_one_centre_out"]["pooled"]["auroc"]),
+        ("Leave-one-centre-out, pooled", lambda r: r["leave_one_centre_out"]["pooled"]["auroc"]),
+        ("Leave-one-centre-out, per-centre mean", lambda r: r["leave_one_centre_out"]["auroc_mean_per_centre"]),
     ]
     fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    w = 0.15
+    w = 0.13
     xs = np.arange(len(names))
-    colors = ["#2a6f97", "#61a5c2", "#a9d6e5", "#e9c46a", "#e76f51"]
+    colors = ["#2a6f97", "#61a5c2", "#a9d6e5", "#e9c46a", "#e76f51", "#9b2226"]
     for i, (rn, f) in enumerate(rungs):
-        ax.bar(xs + (i - 2) * w, [f(ladders[n]) for n in names], w, label=rn, color=colors[i])
+        ax.bar(xs + (i - 2.5) * w, [f(ladders[n]) for n in names], w, label=rn, color=colors[i])
     ax.set_xticks(xs, labels, rotation=15)
     ax.set_ylim(0.5, 1.0)
     ax.set_ylabel("AUROC")
-    ax.legend(ncol=5, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.28), frameon=False)
+    ax.legend(ncol=3, fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.28), frameon=False)
     ax.set_title("OPT trial: AUROC by evaluation rung")
     fig.tight_layout()
     fig.savefig(FIG / "ladder_auroc.png", dpi=200)
@@ -278,7 +279,7 @@ def make_figures(ladders, imp, cal) -> None:
     dc = cal["decision_curve_loco"]
     axs[1].plot(dc["threshold"], dc["model"], color="#e76f51", label="RF, leave-one-centre-out")
     dc2 = cal["decision_curve_cv"]
-    axs[1].plot(dc2["threshold"], dc2["model"], color="#e9c46a", label="RF, 5-fold CV")
+    axs[1].plot(dc2["threshold"], dc2["model"], color="#e9c46a", label="RF, 5-fold CV (mean of 10 repeats)")
     axs[1].plot(dc["threshold"], dc["treat_all"], "k:", label="All reach endpoint")
     axs[1].plot(dc["threshold"], dc["treat_none"], "k-", lw=0.5, label="None")
     axs[1].set_ylim(-0.05, 0.65)
