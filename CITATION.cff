@@ -2,6 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it. Please also cite the study whose design it follows and the OPT trial data."
 title: "perioresponse: an evaluation ladder for periodontal treatment-response prediction models"
 version: 1.0.0
+doi: "10.5281/zenodo.24758742"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24758742"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24758741"
+    description: "All versions (concept DOI)"
 date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/Decadentry/perioresponse"

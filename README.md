@@ -1,7 +1,7 @@
 # perioresponse
 
 [![tests](https://github.com/Decadentry/perioresponse/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/perioresponse/actions/workflows/tests.yml)
-[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey.svg)](https://zenodo.org)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24758742.svg)](https://doi.org/10.5281/zenodo.24758742)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue.svg)](pyproject.toml)
 
@@ -199,7 +199,7 @@ the National Institute of Dental and Craniofacial Research. The data are downloa
 ## How to cite
 
 Boustani Hezarani H. perioresponse: an evaluation ladder for periodontal treatment-response prediction models
-(v1.0.0). Decadentry; 2026. DOI: pending (see [CITATION.cff](CITATION.cff)).
+(v1.0.0). Decadentry; 2026. doi:10.5281/zenodo.24758742 (all versions: doi:10.5281/zenodo.24758741).
 
 Please also cite the source study: Feher B, de Souza Oliveira EH, Mendes Duarte P, Werdich AA, Giannobile WV,
 Feres M. Machine learning-assisted prediction of clinical responses to periodontal treatment.
