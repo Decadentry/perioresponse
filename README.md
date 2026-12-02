@@ -201,6 +201,9 @@ the National Institute of Dental and Craniofacial Research. The data are downloa
 Boustani Hezarani H. perioresponse: an evaluation ladder for periodontal treatment-response prediction models
 (v1.0.0). Decadentry; 2026. doi:10.5281/zenodo.24758742 (all versions: doi:10.5281/zenodo.24758741).
 
+Technical note (5 pages, PDF): [docs/technical_note.pdf](docs/technical_note.pdf), also on Zenodo:
+doi:[10.5281/zenodo.24758778](https://doi.org/10.5281/zenodo.24758778).
+
 Please also cite the source study: Feher B, de Souza Oliveira EH, Mendes Duarte P, Werdich AA, Giannobile WV,
 Feres M. Machine learning-assisted prediction of clinical responses to periodontal treatment.
 J Periodontol. 2025;96(11):1199-1212. doi:10.1002/JPER.24-0737.
